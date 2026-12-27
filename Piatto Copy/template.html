@@ -1,0 +1,86 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kookkompas · Weekplanner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f4eb;color:#302e25;font:16px/1.5 system-ui,sans-serif}header{position:sticky;top:0;z-index:4;background:#fffaf0;border-bottom:1px solid #e1d7c6;padding:12px max(4%,18px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font:700 32px Georgia,serif;color:#a33d25;letter-spacing:-.07em}.brand small{font:600 11px system-ui;letter-spacing:.08em;color:#805b42}nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}button,input,select{font:inherit}button,input:not([type=checkbox]):not([type=range]),select{border:1px solid #d5c7b5;border-radius:10px;padding:8px 12px;background:#fffdf7;color:#332c24}button{cursor:pointer}button:hover{background:#f1dfca}.primary,.active{background:#a33d25;color:white;border-color:#a33d25}.primary:hover,.active:hover{background:#86341f}button:disabled{opacity:.5;cursor:default}main{max-width:1180px;margin:auto;padding:24px 18px 60px}h1,h2,h3,p{margin:0 0 10px}h1,h2,h3{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(34px,6vw,62px);letter-spacing:-.05em}h2{font-size:29px}h3{font-size:22px}.card{background:#fffdf7;border:1px solid #e0d5c3;border-radius:18px;padding:20px;margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:12px}.muted,small{color:#665b4d}.eyebrow{font-size:12px;letter-spacing:.14em;font-weight:700;color:#874127}.hero{background:#eed7b8;border-radius:22px;padding:24px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.chip{display:inline-block;background:#efe2ca;color:#69412a;border-radius:20px;padding:4px 10px;font-size:13px;font-weight:600}.warn{background:#fae3c2;border:1px solid #d7ad72;padding:12px;border-radius:12px;margin:12px 0}.ok{background:#dce9d5;border:1px solid #b1c8a9;padding:12px;border-radius:12px;margin:12px 0}label{display:block;margin:8px 0}input[type=checkbox]{width:18px;height:18px;accent-color:#a33d25;vertical-align:middle}input[type=range]{accent-color:#a33d25;width:100%}.stepper{display:flex;align-items:center;gap:12px}.stepper b{min-width:24px;text-align:center;font-size:22px}.line{padding:9px 0;border-top:1px solid #e3d8c8}.meal{display:flex;gap:10px;align-items:center;text-align:left;width:100%;margin:7px 0;padding:9px;background:#fffaf1}.meal b{display:block}.plate{width:53px;height:53px;flex:none;border-radius:50%;background:#f0d7b4;display:grid;place-items:center;font-size:28px}.page[hidden],dialog[hidden]{display:none}dialog{border:1px solid #d5c7b5;border-radius:20px;background:#fffaf0;color:#302e25;width:min(620px,96vw);max-height:90vh;overflow:auto;padding:22px}dialog::backdrop{background:#302e2566}.scroll{max-height:320px;overflow:auto}.pantryrow{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid #e3d8c8;padding:5px}.pantryrow input[type=number]{width:85px}.summary{position:sticky;bottom:0;background:#fffaf0;border:1px solid #d9c6a9;padding:14px;border-radius:14px;box-shadow:0 2px 14px #4e33121a;z-index:2}.filters{display:flex;flex-wrap:wrap;gap:7px}.filters label{border:1px solid #e1d4c0;background:#fff9ed;border-radius:9px;padding:6px 9px;margin:0}.metric{font-size:29px;font-weight:700}.checkline:has(input:checked){color:#756d60;text-decoration:line-through}footer{margin-top:24px;color:#665b4d}@media print{header,.summary,button,nav{display:none}.page[hidden]{display:none}body{background:white}}
+.heroArt{width:clamp(125px,25vw,230px);height:auto}.plate svg{width:100%;height:100%;display:block}
+.kk-logo{width:45px;height:45px;flex:none}.brand{display:flex;align-items:center;gap:8px;letter-spacing:-.06em}.brand small{display:block;font:600 10px system-ui;letter-spacing:.13em}
+body.cover-open{background:#263c35}body.cover-open>header,body.cover-open>main{display:none}
+#cover{display:none;min-height:100vh;padding:clamp(16px,4vw,60px);background:radial-gradient(ellipse at 75% 30%,#416454 0%,#263c35 60%,#1d302a 100%);color:#fff3d4}
+body.cover-open #cover{display:grid;place-items:center}
+.cover-frame{position:relative;width:min(1100px,100%);border:1px solid #c5ac72;border-radius:22px;padding:clamp(20px,4vw,54px);box-shadow:0 20px 70px #11251c66;overflow:hidden}
+.cover-frame:before{content:"";position:absolute;inset:8px;border:1px solid #c5ac7266;border-radius:16px;pointer-events:none}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #c5ac7288;padding-bottom:15px;color:#e3c88c;font-size:12px;font-weight:700;letter-spacing:.17em}
+.cover-body{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:18px;padding:28px 0}
+.cover-title{font:700 clamp(46px,8vw,100px)/.95 Georgia,serif;letter-spacing:-.07em;color:#fff0c8;margin:16px 0}
+.cover-copy{color:#e2d9bf;font:18px/1.55 Georgia,serif;max-width:400px}
+.cover-kicker{color:#e9ba72;font-size:12px;letter-spacing:.18em;font-weight:700}
+.cover-art{width:100%;height:auto;max-height:420px;filter:drop-shadow(0 10px 15px #17261d66)}
+.cover-action{background:#f1d59a;color:#293d32;border-color:#f1d59a;font-weight:700;padding:12px 20px;margin-top:12px}
+.cover-action:hover{background:#ffe5b0}.cover-foot{border-top:1px solid #c5ac7288;padding-top:13px;color:#e3c88c;font-size:12px;letter-spacing:.1em}
+@media(max-width:700px){.cover-body{grid-template-columns:1fr}.cover-art{max-height:220px;order:-1}.cover-title{font-size:clamp(43px,11vw,70px)}}
+@media print{body.cover-open>main{display:block}#cover{display:none!important}}
+</style>
+<body class="cover-open">
+<section id="cover" aria-label="Startomslag">
+<div class="cover-frame">
+<div class="cover-top"><span>KEUKENATLAS</span><span>EDITIE 01 · WEEKMENU</span></div>
+<div class="cover-body">
+<div><div class="cover-kicker">HET RECEPTENATELIER</div><div class="cover-title">Kookkompas</div>
+<p class="cover-copy">Vind elke week je weg naar zeven lekkere avondmaaltijden. Stel je wensen samen en ontdek je menu.</p>
+<button id="openPlanner" class="cover-action" type="button">Open weekplanner →</button></div>
+<svg class="cover-art" viewBox="0 0 440 380" role="img" aria-label="Illustratie van een kookpan met kruiden en groenten">
+<defs>
+<linearGradient id="potBody" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#df8451"/><stop offset="1" stop-color="#9d432b"/></linearGradient>
+<linearGradient id="potSoup" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f8d47f"/><stop offset="1" stop-color="#dc8b3e"/></linearGradient>
+</defs>
+<circle cx="226" cy="191" r="155" fill="#e1bd7f" opacity=".12"/>
+<circle cx="226" cy="191" r="146" fill="none" stroke="#d7bb79" stroke-width="1.5" stroke-dasharray="3 7"/>
+<ellipse cx="227" cy="325" rx="125" ry="17" fill="#172b22" opacity=".55"/>
+<path d="M105 199 Q79 193 79 209 Q81 223 112 226 M343 199 Q371 193 373 208 Q372 222 340 226" fill="none" stroke="#703821" stroke-width="11" stroke-linecap="round"/>
+<path d="M105 192 Q110 287 148 303 Q224 331 302 303 Q339 287 345 192Z" fill="url(#potBody)" stroke="#703821" stroke-width="4"/>
+<path d="M125 226 Q132 283 159 293" fill="none" stroke="#ec9b63" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+<ellipse cx="225" cy="193" rx="121" ry="42" fill="#ecad70" stroke="#71371f" stroke-width="4"/>
+<ellipse cx="225" cy="191" rx="108" ry="32" fill="url(#potSoup)" stroke="#a7542c" stroke-width="2"/>
+<g fill="#b84e32"><ellipse cx="163" cy="187" rx="10" ry="5"/><ellipse cx="236" cy="205" rx="11" ry="5"/><ellipse cx="277" cy="183" rx="9" ry="4"/><ellipse cx="206" cy="178" rx="8" ry="4"/></g>
+<g fill="#648849"><path d="M174 201 Q183 183 197 190 Q190 204 174 201Z"/><path d="M230 183 Q245 169 256 179 Q247 191 230 183Z"/><path d="M276 200 Q291 190 300 197 Q292 207 276 200Z"/></g>
+<g fill="none" stroke="#efd6a1" stroke-width="6" stroke-linecap="round" opacity=".85"><path d="M177 145 Q159 130 178 112 Q190 99 180 85"/><path d="M222 143 Q203 125 223 105 Q238 90 225 72"/><path d="M267 145 Q249 129 268 110 Q280 98 273 87"/></g>
+<g transform="translate(40 223) rotate(-23)"><path d="M0 0 Q-8 40 0 77 L8 76 Q9 40 8 0Z" fill="#db853e" stroke="#a35428" stroke-width="2"/><path d="M2 0 Q-18 -26 -7 -38 Q7 -29 7 -2 M6 0 Q15 -33 27 -32 Q25 -11 9 2" fill="#7ba45e" stroke="#4f7946" stroke-width="2"/></g>
+<g transform="translate(378 235) rotate(25)"><path d="M0 0 Q-7 32 0 68 L7 68 Q12 30 8 0Z" fill="#e69a4b" stroke="#a35428" stroke-width="2"/><path d="M3 0 Q-13 -21 -5 -34 Q8 -21 8 0 M7 0 Q16 -28 26 -26 Q23 -9 9 2" fill="#7ba45e" stroke="#4f7946" stroke-width="2"/></g>
+<g fill="#e4c384"><path d="M65 76 l3 8 8 3 -8 3 -3 8 -3-8 -8-3 8-3Z"/><path d="M365 87 l2 6 6 2 -6 2 -2 6 -2-6 -6-2 6-2Z"/></g>
+</svg></div>
+<div class="cover-foot">ZEVEN DAGEN · ÉÉN WEEKMENU · ÉÉN BOODSCHAPPENLIJST</div>
+</div></section>
+<header><div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true" class="kk-logo">
+<circle cx="32" cy="32" r="29" fill="#f3d9a1" stroke="#984326" stroke-width="2"/>
+<path d="M32 5 L35 13 L32 18 L29 13Z M32 59 L29 51 L32 46 L35 51Z M5 32 L13 29 L18 32 L13 35Z M59 32 L51 35 L46 32 L51 29Z" fill="#a84629"/>
+<path d="M17 33 Q18 46 32 47 Q46 46 47 33Z" fill="#ad4e30" stroke="#71351f" stroke-width="1.5"/>
+<path d="M15 33 Q32 27 49 33 Q32 38 15 33Z" fill="#f8e7c1" stroke="#71351f" stroke-width="1.5"/>
+<path d="M17 36 Q11 36 13 40 L20 40 M47 36 Q53 36 51 40 L44 40" fill="none" stroke="#71351f" stroke-width="2"/>
+<path d="M25 27 Q20 23 25 19 M32 26 Q27 21 32 16 M39 27 Q35 22 40 19" fill="none" stroke="#446b50" stroke-width="2.4" stroke-linecap="round"/>
+</svg><span>Kookkompas<small>WEEKPLANNER</small></span></div><nav id="nav"></nav><button id="backCover" type="button">Omslag</button></header>
+<main>
+<section id="settings" class="page"><div class="hero"><div><div class="eyebrow">JOUW KEUKEN</div><h1>Plan je week</h1><p>Stel je gezin, voorraad en wensen in. Maak daarna je eigen weekmenu.</p></div><svg class="heroArt" viewBox="0 0 230 160" aria-hidden="true">
+<ellipse cx="113" cy="133" rx="88" ry="15" fill="#b68e64" opacity=".3"/>
+<circle cx="110" cy="75" r="67" fill="#fff9e9" stroke="#d4b68f" stroke-width="3"/><circle cx="110" cy="75" r="51" fill="#eed4a7" stroke="#d4b68f"/>
+<g fill="none" stroke="#bf5834" stroke-width="6" stroke-linecap="round"><path d="M75 61 Q91 38 108 57 T144 53 M72 77 Q90 54 110 75 T147 70 M76 92 Q93 70 111 92 T143 87 M91 103 Q106 91 120 102"/></g>
+<g fill="#61854e"><ellipse cx="102" cy="52" rx="9" ry="4" transform="rotate(-35 102 52)"/><ellipse cx="132" cy="83" rx="9" ry="4" transform="rotate(35 132 83)"/><ellipse cx="91" cy="89" rx="8" ry="4"/></g>
+<g stroke="#826447" stroke-width="3" stroke-linecap="round"><path d="M20 33 V60 Q20 67 27 67 V127 M14 33 V55 Q14 63 20 63 M26 33 V55 Q26 63 20 63 M204 33 Q189 55 198 73 L199 127"/></g></svg></div>
+<div class="grid"><div class="card"><h2>1 · Gezin</h2><label>Volwassenen</label><div class="stepper"><button onclick="step('adults',-1)" aria-label="Minder volwassenen">−</button><b id="adultsN"></b><button onclick="step('adults',1)" aria-label="Meer volwassenen">+</button></div><label>Kinderen</label><div class="stepper"><button onclick="step('kids',-1)" aria-label="Minder kinderen">−</button><b id="kidsN"></b><button onclick="step('kids',1)" aria-label="Meer kinderen">+</button></div><small>Kindporties worden voor de planning op 65% van een volwassen portie geschat.</small></div>
+<div class="card"><h2>2 · Weekbudget</h2><label>Budget voor zeven avondmaaltijden <b id="budgetN"></b><input type="range" min="50" max="300" step="5" id="budget" oninput="set('budget',+this.value);$('budgetN').textContent=eur(+this.value)"></label><small>Prijsreferenties zijn gemiddelden van gevonden productprijzen of één gevonden prijs. Geen landelijke gemiddelde prijzen.</small></div>
+<div class="card"><h2>3 · Keukenvoorkeur</h2><p>Kies één of meer keukens. Zonder selectie worden alle keukens gebruikt.</p><div id="cuisines" class="filters"></div><label><input id="veg" type="checkbox" onchange="set('veg',this.checked)"> Vegetarisch</label><label><input id="porkfree" type="checkbox" onchange="set('porkfree',this.checked)"> Zonder varkensvlees</label><label>Maximale bereidingstijd <select id="minutes" onchange="set('minutes',+this.value)"><option value="60">60 min</option><option value="45">45 min</option><option value="30">30 min</option><option value="20">20 min</option></select></label></div>
+</div>
+<div class="card"><h2>4 · Allergieën</h2><p>Kies alle allergenen die je wilt vermijden.</p><div id="allergens" class="filters"></div><div class="warn">De selectie filtert bekende ingrediënten. Controleer altijd de verpakking en mogelijke sporen of kruisbesmetting. Deze planner kan veiligheid bij een allergie niet garanderen.</div></div>
+<div class="card"><h2>5 · Niet lusten</h2><input id="disSearch" placeholder="Zoek een ingrediënt" oninput="drawDislikes()"><div class="scroll" id="dislikes"></div><p id="disCount" class="muted"></p></div>
+<div class="card"><h2>6 · Keukenspullen</h2><p>Vink aan wat je kunt gebruiken. Recepten die ander materiaal vereisen worden uitgesloten.</p><div id="equipment" class="filters"></div></div>
+<div class="card"><h2>7 · Voorraadkast</h2><p>Vul de beschikbare hoeveelheid in gram, milliliter of stuks in. Deze wordt van de boodschappen afgetrokken.</p><input id="panSearch" placeholder="Zoek in voorraad" oninput="drawPantry()"><div class="scroll" id="pantry"></div></div>
+<div class="summary"><div id="error" role="status" aria-live="polite"></div><button class="primary" id="makePlan" type="button">Maak weekplanning</button> <button id="quickWeek" type="button">Bekijk weekplanning</button> <button id="quickShop" type="button">Boodschappen</button> <small>Je instellingen worden lokaal bewaard.</small></div></section>
+<section id="week" class="page" hidden><div class="hero"><div><div class="eyebrow">JOUW WEEK</div><h1>Weekplanning</h1><p>Klik op een maaltijd voor ingrediënten en kookstappen.</p></div><button id="goSettings" type="button">Voorkeuren wijzigen</button></div><div id="weekSummary"></div><div id="days" class="grid"></div><button id="newPlan" type="button">Nieuwe variant</button> <button id="goShop" type="button">Boodschappenlijst</button></section>
+<section id="shop" class="page" hidden><h1>Boodschappen</h1><div id="shopSummary"></div><div id="shopping"></div><button onclick="clearShopping()">Wis winkelvinkjes</button> <button onclick="window.print()">Print</button></section>
+<section id="sources" class="page" hidden><h1>Prijsbronnen</h1><p>Opgezocht bij Albert Heijn op 26 december 2026. Per ingrediënt is het rekenbedrag het ongewogen gemiddelde van de hieronder gevonden prijzen per kg, liter of stuk. Bij één bron is het een enkele referentie. Dit is geen landelijk gemiddelde. De verpakkingsgroottes in de planner zijn rekenaannames. Prijzen en assortiment kunnen wijzigen.</p><div id="sourceList"></div></section>
+<section id="book" class="page" hidden><h1>Receptenboek</h1><input id="bookSearch" placeholder="Zoek recept" oninput="drawBook()"><div id="bookList" class="grid"></div></section>
+<footer>Lokale planner · Alleen avondeten · Prijzen zijn referentieschattingen. Controleer productetiketten en werkelijke winkelprijzen.</footer></main>
+<dialog id="detail"><div id="detailBody"></div><div class="row"><button onclick="$('detail').close()">Sluiten</button></div></dialog>
+<script src="prijzen.js"></script>
+<script src="gerechten.js"></script>
+<script src="variaties.js"></script>
+<script src="planner.js"></script>
+</html>

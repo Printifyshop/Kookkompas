@@ -1,0 +1,416 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kookkompas · Weekplanner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f4eb;color:#302e25;font:16px/1.5 system-ui,sans-serif}header{position:sticky;top:0;z-index:4;background:#fffaf0;border-bottom:1px solid #e1d7c6;padding:12px max(4%,18px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font:700 32px Georgia,serif;color:#a33d25;letter-spacing:-.07em}.brand small{font:600 11px system-ui;letter-spacing:.08em;color:#805b42}nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}button,input,select{font:inherit}button,input:not([type=checkbox]):not([type=range]),select{border:1px solid #d5c7b5;border-radius:10px;padding:8px 12px;background:#fffdf7;color:#332c24}button{cursor:pointer}button:hover{background:#f1dfca}.primary,.active{background:#a33d25;color:white;border-color:#a33d25}.primary:hover,.active:hover{background:#86341f}button:disabled{opacity:.5;cursor:default}main{max-width:1180px;margin:auto;padding:24px 18px 60px}h1,h2,h3,p{margin:0 0 10px}h1,h2,h3{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(34px,6vw,62px);letter-spacing:-.05em}h2{font-size:29px}h3{font-size:22px}.card{background:#fffdf7;border:1px solid #e0d5c3;border-radius:18px;padding:20px;margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:12px}.muted,small{color:#665b4d}.eyebrow{font-size:12px;letter-spacing:.14em;font-weight:700;color:#874127}.hero{background:#eed7b8;border-radius:22px;padding:24px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.chip{display:inline-block;background:#efe2ca;color:#69412a;border-radius:20px;padding:4px 10px;font-size:13px;font-weight:600}.warn{background:#fae3c2;border:1px solid #d7ad72;padding:12px;border-radius:12px;margin:12px 0}.ok{background:#dce9d5;border:1px solid #b1c8a9;padding:12px;border-radius:12px;margin:12px 0}label{display:block;margin:8px 0}input[type=checkbox]{width:18px;height:18px;accent-color:#a33d25;vertical-align:middle}input[type=range]{accent-color:#a33d25;width:100%}.stepper{display:flex;align-items:center;gap:12px}.stepper b{min-width:24px;text-align:center;font-size:22px}.line{padding:9px 0;border-top:1px solid #e3d8c8}.meal{display:flex;gap:10px;align-items:center;text-align:left;width:100%;margin:7px 0;padding:9px;background:#fffaf1}.meal b{display:block}.plate{width:53px;height:53px;flex:none;border-radius:50%;background:#f0d7b4;display:grid;place-items:center;font-size:28px}.page[hidden],dialog[hidden]{display:none}dialog{border:1px solid #d5c7b5;border-radius:20px;background:#fffaf0;color:#302e25;width:min(620px,96vw);max-height:90vh;overflow:auto;padding:22px}dialog::backdrop{background:#302e2566}.scroll{max-height:320px;overflow:auto}.pantryrow{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid #e3d8c8;padding:5px}.pantryrow input[type=number]{width:85px}.summary{position:sticky;bottom:0;background:#fffaf0;border:1px solid #d9c6a9;padding:14px;border-radius:14px;box-shadow:0 2px 14px #4e33121a;z-index:2}.filters{display:flex;flex-wrap:wrap;gap:7px}.filters label{border:1px solid #e1d4c0;background:#fff9ed;border-radius:9px;padding:6px 9px;margin:0}.metric{font-size:29px;font-weight:700}.checkline:has(input:checked){color:#756d60;text-decoration:line-through}footer{margin-top:24px;color:#665b4d}@media print{header,.summary,button,nav{display:none}.page[hidden]{display:none}body{background:white}}
+.heroArt{width:clamp(125px,25vw,230px);height:auto}.plate svg{width:100%;height:100%;display:block}
+.kk-logo{width:45px;height:45px;flex:none}.brand{display:flex;align-items:center;gap:8px;letter-spacing:-.06em}.brand small{display:block;font:600 10px system-ui;letter-spacing:.13em}
+body.cover-open{background:#263c35}body.cover-open>header,body.cover-open>main{display:none}
+#cover{display:none;min-height:100vh;padding:clamp(16px,4vw,60px);background:radial-gradient(ellipse at 75% 30%,#416454 0%,#263c35 60%,#1d302a 100%);color:#fff3d4}
+body.cover-open #cover{display:grid;place-items:center}
+.cover-frame{position:relative;width:min(1100px,100%);border:1px solid #c5ac72;border-radius:22px;padding:clamp(20px,4vw,54px);box-shadow:0 20px 70px #11251c66;overflow:hidden}
+.cover-frame:before{content:"";position:absolute;inset:8px;border:1px solid #c5ac7266;border-radius:16px;pointer-events:none}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #c5ac7288;padding-bottom:15px;color:#e3c88c;font-size:12px;font-weight:700;letter-spacing:.17em}
+.cover-body{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:18px;padding:28px 0}
+.cover-title{font:700 clamp(46px,8vw,100px)/.95 Georgia,serif;letter-spacing:-.07em;color:#fff0c8;margin:16px 0}
+.cover-copy{color:#e2d9bf;font:18px/1.55 Georgia,serif;max-width:400px}
+.cover-kicker{color:#e9ba72;font-size:12px;letter-spacing:.18em;font-weight:700}
+.cover-art{width:100%;height:auto;max-height:420px;filter:drop-shadow(0 10px 15px #17261d66)}
+.cover-action{background:#f1d59a;color:#293d32;border-color:#f1d59a;font-weight:700;padding:12px 20px;margin-top:12px}
+.cover-action:hover{background:#ffe5b0}.cover-foot{border-top:1px solid #c5ac7288;padding-top:13px;color:#e3c88c;font-size:12px;letter-spacing:.1em}
+@media(max-width:700px){.cover-body{grid-template-columns:1fr}.cover-art{max-height:220px;order:-1}.cover-title{font-size:clamp(43px,11vw,70px)}}
+@media print{body.cover-open>main{display:block}#cover{display:none!important}}
+</style>
+<body class="cover-open">
+<section id="cover" aria-label="Startomslag">
+<div class="cover-frame">
+<div class="cover-top"><span>KEUKENATLAS</span><span>EDITIE 01 · WEEKMENU</span></div>
+<div class="cover-body">
+<div><div class="cover-kicker">HET RECEPTENATELIER</div><div class="cover-title">Kookkompas</div>
+<p class="cover-copy">Vind elke week je weg naar zeven lekkere avondmaaltijden. Stel je wensen samen en ontdek je menu.</p>
+<button id="openPlanner" class="cover-action" type="button">Open weekplanner →</button></div>
+<svg class="cover-art" viewBox="0 0 440 380" role="img" aria-label="Illustratie van een kookpan met kruiden en groenten">
+<defs>
+<linearGradient id="potBody" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#df8451"/><stop offset="1" stop-color="#9d432b"/></linearGradient>
+<linearGradient id="potSoup" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f8d47f"/><stop offset="1" stop-color="#dc8b3e"/></linearGradient>
+</defs>
+<circle cx="226" cy="191" r="155" fill="#e1bd7f" opacity=".12"/>
+<circle cx="226" cy="191" r="146" fill="none" stroke="#d7bb79" stroke-width="1.5" stroke-dasharray="3 7"/>
+<ellipse cx="227" cy="325" rx="125" ry="17" fill="#172b22" opacity=".55"/>
+<path d="M105 199 Q79 193 79 209 Q81 223 112 226 M343 199 Q371 193 373 208 Q372 222 340 226" fill="none" stroke="#703821" stroke-width="11" stroke-linecap="round"/>
+<path d="M105 192 Q110 287 148 303 Q224 331 302 303 Q339 287 345 192Z" fill="url(#potBody)" stroke="#703821" stroke-width="4"/>
+<path d="M125 226 Q132 283 159 293" fill="none" stroke="#ec9b63" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+<ellipse cx="225" cy="193" rx="121" ry="42" fill="#ecad70" stroke="#71371f" stroke-width="4"/>
+<ellipse cx="225" cy="191" rx="108" ry="32" fill="url(#potSoup)" stroke="#a7542c" stroke-width="2"/>
+<g fill="#b84e32"><ellipse cx="163" cy="187" rx="10" ry="5"/><ellipse cx="236" cy="205" rx="11" ry="5"/><ellipse cx="277" cy="183" rx="9" ry="4"/><ellipse cx="206" cy="178" rx="8" ry="4"/></g>
+<g fill="#648849"><path d="M174 201 Q183 183 197 190 Q190 204 174 201Z"/><path d="M230 183 Q245 169 256 179 Q247 191 230 183Z"/><path d="M276 200 Q291 190 300 197 Q292 207 276 200Z"/></g>
+<g fill="none" stroke="#efd6a1" stroke-width="6" stroke-linecap="round" opacity=".85"><path d="M177 145 Q159 130 178 112 Q190 99 180 85"/><path d="M222 143 Q203 125 223 105 Q238 90 225 72"/><path d="M267 145 Q249 129 268 110 Q280 98 273 87"/></g>
+<g transform="translate(40 223) rotate(-23)"><path d="M0 0 Q-8 40 0 77 L8 76 Q9 40 8 0Z" fill="#db853e" stroke="#a35428" stroke-width="2"/><path d="M2 0 Q-18 -26 -7 -38 Q7 -29 7 -2 M6 0 Q15 -33 27 -32 Q25 -11 9 2" fill="#7ba45e" stroke="#4f7946" stroke-width="2"/></g>
+<g transform="translate(378 235) rotate(25)"><path d="M0 0 Q-7 32 0 68 L7 68 Q12 30 8 0Z" fill="#e69a4b" stroke="#a35428" stroke-width="2"/><path d="M3 0 Q-13 -21 -5 -34 Q8 -21 8 0 M7 0 Q16 -28 26 -26 Q23 -9 9 2" fill="#7ba45e" stroke="#4f7946" stroke-width="2"/></g>
+<g fill="#e4c384"><path d="M65 76 l3 8 8 3 -8 3 -3 8 -3-8 -8-3 8-3Z"/><path d="M365 87 l2 6 6 2 -6 2 -2 6 -2-6 -6-2 6-2Z"/></g>
+</svg></div>
+<div class="cover-foot">ZEVEN DAGEN · ÉÉN WEEKMENU · ÉÉN BOODSCHAPPENLIJST</div>
+</div></section>
+<header><div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true" class="kk-logo">
+<circle cx="32" cy="32" r="29" fill="#f3d9a1" stroke="#984326" stroke-width="2"/>
+<path d="M32 5 L35 13 L32 18 L29 13Z M32 59 L29 51 L32 46 L35 51Z M5 32 L13 29 L18 32 L13 35Z M59 32 L51 35 L46 32 L51 29Z" fill="#a84629"/>
+<path d="M17 33 Q18 46 32 47 Q46 46 47 33Z" fill="#ad4e30" stroke="#71351f" stroke-width="1.5"/>
+<path d="M15 33 Q32 27 49 33 Q32 38 15 33Z" fill="#f8e7c1" stroke="#71351f" stroke-width="1.5"/>
+<path d="M17 36 Q11 36 13 40 L20 40 M47 36 Q53 36 51 40 L44 40" fill="none" stroke="#71351f" stroke-width="2"/>
+<path d="M25 27 Q20 23 25 19 M32 26 Q27 21 32 16 M39 27 Q35 22 40 19" fill="none" stroke="#446b50" stroke-width="2.4" stroke-linecap="round"/>
+</svg><span>Kookkompas<small>WEEKPLANNER</small></span></div><nav id="nav"></nav><button id="backCover" type="button">Omslag</button></header>
+<main>
+<section id="settings" class="page"><div class="hero"><div><div class="eyebrow">JOUW KEUKEN</div><h1>Plan je week</h1><p>Stel je gezin, voorraad en wensen in. Maak daarna je eigen weekmenu.</p></div><svg class="heroArt" viewBox="0 0 230 160" aria-hidden="true">
+<ellipse cx="113" cy="133" rx="88" ry="15" fill="#b68e64" opacity=".3"/>
+<circle cx="110" cy="75" r="67" fill="#fff9e9" stroke="#d4b68f" stroke-width="3"/><circle cx="110" cy="75" r="51" fill="#eed4a7" stroke="#d4b68f"/>
+<g fill="none" stroke="#bf5834" stroke-width="6" stroke-linecap="round"><path d="M75 61 Q91 38 108 57 T144 53 M72 77 Q90 54 110 75 T147 70 M76 92 Q93 70 111 92 T143 87 M91 103 Q106 91 120 102"/></g>
+<g fill="#61854e"><ellipse cx="102" cy="52" rx="9" ry="4" transform="rotate(-35 102 52)"/><ellipse cx="132" cy="83" rx="9" ry="4" transform="rotate(35 132 83)"/><ellipse cx="91" cy="89" rx="8" ry="4"/></g>
+<g stroke="#826447" stroke-width="3" stroke-linecap="round"><path d="M20 33 V60 Q20 67 27 67 V127 M14 33 V55 Q14 63 20 63 M26 33 V55 Q26 63 20 63 M204 33 Q189 55 198 73 L199 127"/></g></svg></div>
+<div class="grid"><div class="card"><h2>1 · Gezin</h2><label>Volwassenen</label><div class="stepper"><button onclick="step('adults',-1)" aria-label="Minder volwassenen">−</button><b id="adultsN"></b><button onclick="step('adults',1)" aria-label="Meer volwassenen">+</button></div><label>Kinderen</label><div class="stepper"><button onclick="step('kids',-1)" aria-label="Minder kinderen">−</button><b id="kidsN"></b><button onclick="step('kids',1)" aria-label="Meer kinderen">+</button></div><small>Kindporties worden voor de planning op 65% van een volwassen portie geschat.</small></div>
+<div class="card"><h2>2 · Weekbudget</h2><label>Budget voor zeven avondmaaltijden <b id="budgetN"></b><input type="range" min="50" max="300" step="5" id="budget" oninput="set('budget',+this.value);$('budgetN').textContent=eur(+this.value)"></label><small>Prijsreferenties zijn gemiddelden van gevonden productprijzen of één gevonden prijs. Geen landelijke gemiddelde prijzen.</small></div>
+<div class="card"><h2>3 · Keukenvoorkeur</h2><p>Kies één of meer keukens. Zonder selectie worden alle keukens gebruikt.</p><div id="cuisines" class="filters"></div><label><input id="veg" type="checkbox" onchange="set('veg',this.checked)"> Vegetarisch</label><label><input id="porkfree" type="checkbox" onchange="set('porkfree',this.checked)"> Zonder varkensvlees</label><label>Maximale bereidingstijd <select id="minutes" onchange="set('minutes',+this.value)"><option value="60">60 min</option><option value="45">45 min</option><option value="30">30 min</option><option value="20">20 min</option></select></label></div>
+</div>
+<div class="card"><h2>4 · Allergieën</h2><p>Kies alle allergenen die je wilt vermijden.</p><div id="allergens" class="filters"></div><div class="warn">De selectie filtert bekende ingrediënten. Controleer altijd de verpakking en mogelijke sporen of kruisbesmetting. Deze planner kan veiligheid bij een allergie niet garanderen.</div></div>
+<div class="card"><h2>5 · Niet lusten</h2><input id="disSearch" placeholder="Zoek een ingrediënt" oninput="drawDislikes()"><div class="scroll" id="dislikes"></div><p id="disCount" class="muted"></p></div>
+<div class="card"><h2>6 · Keukenspullen</h2><p>Vink aan wat je kunt gebruiken. Recepten die ander materiaal vereisen worden uitgesloten.</p><div id="equipment" class="filters"></div></div>
+<div class="card"><h2>7 · Voorraadkast</h2><p>Vul de beschikbare hoeveelheid in gram, milliliter of stuks in. Deze wordt van de boodschappen afgetrokken.</p><input id="panSearch" placeholder="Zoek in voorraad" oninput="drawPantry()"><div class="scroll" id="pantry"></div></div>
+<div class="summary"><div id="error" role="status" aria-live="polite"></div><button class="primary" id="makePlan" type="button">Maak weekplanning</button> <button id="quickWeek" type="button">Bekijk weekplanning</button> <button id="quickShop" type="button">Boodschappen</button> <small>Je instellingen worden lokaal bewaard.</small></div></section>
+<section id="week" class="page" hidden><div class="hero"><div><div class="eyebrow">JOUW WEEK</div><h1>Weekplanning</h1><p>Klik op een maaltijd voor ingrediënten en kookstappen.</p></div><button id="goSettings" type="button">Voorkeuren wijzigen</button></div><div id="weekSummary"></div><div id="days" class="grid"></div><button id="newPlan" type="button">Nieuwe variant</button> <button id="goShop" type="button">Boodschappenlijst</button></section>
+<section id="shop" class="page" hidden><h1>Boodschappen</h1><div id="shopSummary"></div><div id="shopping"></div><button onclick="clearShopping()">Wis winkelvinkjes</button> <button onclick="window.print()">Print</button></section>
+<section id="sources" class="page" hidden><h1>Prijsbronnen</h1><p>Opgezocht bij Albert Heijn op 26 december 2026. Per ingrediënt is het rekenbedrag het ongewogen gemiddelde van de hieronder gevonden prijzen per kg, liter of stuk. Bij één bron is het een enkele referentie. Dit is geen landelijk gemiddelde. De verpakkingsgroottes in de planner zijn rekenaannames. Prijzen en assortiment kunnen wijzigen.</p><div id="sourceList"></div></section>
+<section id="book" class="page" hidden><h1>Receptenboek</h1><input id="bookSearch" placeholder="Zoek recept" oninput="drawBook()"><div id="bookList" class="grid"></div></section>
+<footer>Lokale planner · Alleen avondeten · Prijzen zijn referentieschattingen. Controleer productetiketten en werkelijke winkelprijzen.</footer></main>
+<dialog id="detail"><div id="detailBody"></div><div class="row"><button onclick="$('detail').close()">Sluiten</button></div></dialog>
+
+<script>
+const raw={"pasta": ["Pasta", "g", 500, [0.66], ["Gluten"]], "rijst": ["Rijst", "g", 1000, [1.26], []], "aardappel": ["Aardappelen", "g", 1000, [1.64], []], "ui": ["Ui", "g", 1000, [0.99], []], "tomaat": ["Tomaten", "g", 500, [1.74], []], "blikTomaat": ["Tomatenblokjes", "g", 400, [0.57], []], "paprika": ["Rode paprika", "g", 500, [1.85], []], "wortel": ["Wortels", "g", 500, [1.29], []], "broccoli": ["Broccoli", "g", 500, [1.35], []], "spinazie": ["Spinazie", "g", 450, [1.32], []], "bonen": ["Kidneybonen, uitgelekt", "g", 240, [0.62], []], "kikker": ["Kikkererwten, uitgelekt", "g", 265, [0.89], []], "linzen": ["Linzen, uitgelekt", "g", 240, [0.9], []], "zwart": ["Zwarte bonen, uitgelekt", "g", 240, [0.9], []], "kip": ["Kipfilet", "g", 500, [6.45], []], "gehakt": ["Rundergehakt", "g", 500, [5.24], []], "zalm": ["Zalmfilet", "g", 250, [3.97], ["Vis"]], "tofu": ["Tofu naturel", "g", 325, [1.25], ["Soja"]], "spek": ["Vetspekblokjes", "g", 250, [1.99], []], "olie": ["Olijfolie", "ml", 500, [4.97], []], "zout": ["Zout", "g", 1000, [0.79], []], "peper": ["Zwarte peper", "g", 50, [0.99], []], "knoflook": ["Knoflook", "g", 250, [3.16], []], "curry": ["Kerriepoeder", "g", 49, [0.65], []], "komijn": ["Komijnpoeder", "g", 45, [0.79], []], "kokos": ["Kokosmelk", "ml", 500, [2.82], []], "citroen": ["Citroen", "g", 500, [1.32], []], "wrap": ["Tarwewraps", "g", 370, [1.02], ["Gluten"]], "kaas": ["Goudse kaas", "g", 400, [5.99], ["Melk"]], "couscous": ["Couscous", "g", 400, [1.55], ["Gluten"]], "soja": ["Sojasaus", "ml", 250, [1.87], ["Soja", "Gluten"]], "purée": ["Tomatenpuree", "g", 200, [1.19], []], "sperzieboon": ["Sperziebonen", "g", 500, [2.29], []], "champignon": ["Champignons", "g", 250, [1.19], []], "selderij": ["Bleekselderij", "g", 200, [1.99], ["Selderij"]], "sesam": ["Sesamzaad", "g", 100, [2.99], ["Sesam"]], "ei": ["Eieren", "st", 6, [2.52], ["Ei"]]};
+const priceRefs={"pasta": [[1.26, "https://www.ah.nl/producten/product/wi62027/ah-penne"], [1.38, "https://www.ah.nl/producten/product/wi543590/ah-penne"]], "rijst": [[1.19, "https://www.ah.nl/producten/product/wi197575/ah-langgraan-rijst"], [1.99, "https://www.ah.nl/producten/product/wi421641/witte-rijst"], [0.59, "https://www.ah.nl/producten/product/wi525287/ah-witte-snelkook-rijst"]], "aardappel": [[1.39, "https://www.ah.nl/producten/product/wi123955/ah-kruimige-aardappelen"], [1.89, "https://www.ah.nl/producten/product/wi418287/ah-aardappelen-voor-de-stamppot"]], "ui": [[0.99, "https://www.ah.nl/producten/product/wi4083/ah-middelgrote-uien"]], "tomaat": [[3.98, "https://www.ah.nl/producten/product/wi4088/ah-tomaten"], [2.98, "https://www.ah.nl/producten/product/wi231923/ah-tomaten"]], "blikTomaat": [[1.13, "https://www.ah.nl/producten/product/wi30851/tomatenblokjes"], [1.73, "https://www.ah.nl/producten/product/wi395307/tomatenblokjes"]], "paprika": [[3.69, "https://www.ah.nl/producten/product/wi613768/ah-rode-paprika"]], "wortel": [[2.58, "https://www.ah.nl/producten/product/wi221495/ah-wortelen"]], "broccoli": [[2.7, "https://www.ah.nl/producten/product/wi4177/broccoli"]], "spinazie": [[4.2, "https://www.ah.nl/producten/product/wi769/ah-spinazie-fijn-gesneden"], [1.67, "https://www.ah.nl/producten/product/wi162711/spinazie"]], "bonen": [[2.6, "https://www.ah.nl/producten/product/wi30428/kidneybonen"]], "kikker": [[3.36, "https://www.ah.nl/producten/product/wi167873/kikkererwten"]], "linzen": [[3.74, "https://www.ah.nl/producten/product/wi167872/ah-linzen"]], "zwart": [[3.77, "https://www.ah.nl/producten/product/wi188265/ah-zwarte-bonen"]], "kip": [[11.44, "https://www.ah.nl/producten/product/wi531825/scharrel-kipfilet"], [15.96, "https://www.ah.nl/producten/product/wi132220/ah-kipfilet"], [11.29, "https://www.ah.nl/producten/product/wi619342/ah-scharrel-kipfilet-voordeelverpakking"]], "gehakt": [[10.58, "https://www.ah.nl/producten/product/wi4011/ah-rundergehakt"], [10.39, "https://www.ah.nl/producten/product/wi3954/ah-rundergehakt"]], "zalm": [[19.0, "https://www.ah.nl/producten/product/wi135757/zalmfilet"], [12.76, "https://www.ah.nl/producten/product/wi178129/ah-wilde-zalmfilet"]], "tofu": [[3.85, "https://www.ah.nl/producten/product/wi564897/ah-terra-plantaardige-biologische-tofu-naturel"]], "spek": [[7.96, "https://www.ah.nl/producten/product/wi130256/ah-vetspek-blokjes"]], "olie": [[9.98, "https://www.ah.nl/producten/product/wi54443/ah-olijfolie-mild"], [9.9, "https://www.ah.nl/producten/product/wi48897/olijfolie-extra-vierge"]], "zout": [[0.79, "https://www.ah.nl/producten/product/wi3372/ah-keukenzout-met-jodium"]], "peper": [[19.8, "https://www.ah.nl/producten/product/wi197974/zwarte-peper-gemalen"]], "knoflook": [[10.76, "https://www.ah.nl/producten/product/wi377126/ah-knoflook"], [14.5, "https://www.ah.nl/producten/product/wi230804/ah-verse-knoflook"]], "curry": [[13.27, "https://www.ah.nl/producten/product/wi197972/ah-kerrie-gemalen"]], "komijn": [[17.56, "https://www.ah.nl/producten/product/wi570443/ah-komijn-gemalen"]], "kokos": [[5.78, "https://www.ah.nl/producten/product/wi553395/ah-kokosmelk"], [5.5, "https://www.ah.nl/producten/product/wi553394/ah-kokosmelk-light"]], "citroen": [[3.3, "https://www.ah.nl/producten/product/wi565851/ah-citroen"], [1.99, "https://www.ah.nl/producten/product/wi428857/ah-citroen-basis"]], "wrap": [[2.57, "https://www.ah.nl/producten/product/wi140637/ah-tortilla-wraps"], [2.97, "https://www.ah.nl/producten/product/wi582864/tortilla-volkoren-wraps-medium"]], "kaas": [[14.98, "https://www.ah.nl/producten/product/wi121168/goudse-jong-belegen-48-plakken-voordeel"]], "couscous": [[3.88, "https://www.ah.nl/producten/product/wi525361/couscous"]], "soja": [[7.56, "https://www.ah.nl/producten/product/wi496227/ah-sojasaus"], [7.38, "https://www.ah.nl/producten/product/wi627327/ah-sojasaus"]], "purée": [[5.95, "https://www.ah.nl/producten/product/wi591682/ah-tomatenpuree"]], "sperzieboon": [[4.58, "https://www.ah.nl/producten/product/wi4102/ah-sperziebonen"]], "champignon": [[4.76, "https://www.ah.nl/producten/product/wi4169/witte-champignons"]], "selderij": [[9.95, "https://www.ah.nl/producten/product/wi578944/ah-snoepgroente-bleekselderij"]], "sesam": [[29.9, "https://www.ah.nl/producten/product/wi164740/ah-sesamzaad"]], "ei": [[0.43166666666666664, "https://www.ah.nl/producten/product/wi1521/ah-scharreleieren-m"], [0.409, "https://www.ah.nl/producten/2333/scharreleieren"]]};
+
+</script>
+
+<script>
+const allergens=['Gluten','Ei','Melk','Soja','Pinda','Noten','Vis','Schaaldieren','Weekdieren','Sesam','Selderij','Mosterd','Lupine','Sulfiet'];
+const equipment=['Mes','Snijplank','Kookplaat','Pan','Koekenpan','Oven','Ovenplaat'];
+const cuisines=['Nederlands','Italiaans','Mexicaans','Indiaas','Oost-Aziatisch','Mediterraan','Midden-Oosters','Frans','Amerikaans'];
+const recipes=[];
+const P='Mes Snijplank Kookplaat Pan', F='Mes Snijplank Kookplaat Koekenpan', O='Mes Snijplank Oven Ovenplaat';
+function dish(name,cuisine,minutes,tools,items,steps,meat=false,pork=false){
+ let list=items.split(' ').map(v=>{let [id,n]=v.split(':');if(!raw[id]||!(+n>0))throw Error(name+' '+id);return [id,+n]});
+ recipes.push({id:recipes.length,name,slots:['dinner'],cuisine,minutes,tools:tools.split(' '),items:list,steps:steps.split('|'),meat:meat||list.some(([id])=>['kip','gehakt','zalm','spek'].includes(id)),pork:pork||list.some(([id])=>id==='spek')})
+}
+dish('Aardappels met broccoli en kaas','Nederlands',30,P,'aardappel:450 broccoli:300 kaas:80 zout:2','Schil en kook aardappelen gaar.|Kook broccoli in een tweede pan.|Verdeel de kaas over de warme groenten en aardappelen.');
+dish('Stamppot met wortel en gehakt','Nederlands',35,P+' Koekenpan','aardappel:450 wortel:250 ui:100 gehakt:250 olie:15 zout:2','Kook aardappelen en wortels gaar.|Bak ui en gehakt volledig gaar in olie.|Stamp aardappel en wortel en serveer met gehakt.',true);
+dish('Sperziebonen met aardappels en kip','Nederlands',35,P+' Koekenpan','aardappel:450 sperzieboon:300 kip:250 olie:15 peper:1 zout:2','Kook aardappelen en sperziebonen gaar.|Bak kip volledig gaar in olie.|Serveer samen en breng op smaak.',true);
+dish('Aardappelschotel met spinazie','Nederlands',45,O+' Kookplaat Pan','aardappel:450 spinazie:250 kaas:80 ui:100 olie:15','Verwarm de oven tot 200 °C.|Kook aardappelschijfjes 8 minuten voor.|Verwarm ui en spinazie in een pan met olie.|Verdeel over een ovenschaal op de plaat, strooi kaas erop en bak tot gaar.');
+dish('Aardappels met spek en sperziebonen','Nederlands',35,P+' Koekenpan','aardappel:450 sperzieboon:300 spek:120 ui:100','Kook aardappelen en bonen gaar.|Bak spek en ui volledig gaar.|Serveer samen.',true,true);
+dish('Penne met tomaat en knoflook','Italiaans',25,P+' Koekenpan','pasta:180 blikTomaat:400 ui:100 knoflook:6 olie:15 zout:2','Kook de pasta.|Bak ui en knoflook in olie en voeg tomaat toe.|Laat de saus 10 minuten koken en meng met pasta.');
+dish('Pasta met linzen en spinazie','Italiaans',30,P+' Koekenpan','pasta:180 linzen:240 spinazie:200 blikTomaat:300 ui:100 olie:15','Kook pasta.|Bak ui in olie, voeg tomaat en spinazie toe.|Voeg linzen toe en verwarm door. Meng met pasta.');
+dish('Pasta met rundergehakt','Italiaans',30,P+' Koekenpan','pasta:180 gehakt:250 blikTomaat:400 ui:100 knoflook:6 olie:15','Kook pasta.|Bak ui en gehakt volledig gaar in olie.|Voeg knoflook en tomaat toe en laat 10 minuten koken.|Meng met pasta.',true);
+dish('Pasta met champignons','Italiaans',25,P+' Koekenpan','pasta:180 champignon:250 ui:100 knoflook:6 kaas:60 olie:15','Kook pasta.|Bak champignons, ui en knoflook in olie.|Meng met pasta en strooi kaas erop.');
+dish('Pasta met kip en paprika','Italiaans',30,P+' Koekenpan','pasta:180 kip:250 paprika:200 blikTomaat:300 ui:100 olie:15','Kook pasta.|Snijd kip apart en bak volledig gaar in olie.|Voeg ui, paprika en tomaat toe en laat zacht koken.|Meng met pasta.',true);
+dish('Wraps met kidneybonen','Mexicaans',25,F,'wrap:240 bonen:240 paprika:180 ui:100 komijn:4 olie:15 tomaat:150','Snijd ui en paprika en bak in olie.|Voeg bonen en komijn toe en verwarm door.|Vul de wraps met het mengsel en gesneden tomaat.');
+dish('Rijst met zwarte bonen','Mexicaans',25,P+' Koekenpan','rijst:160 zwart:240 paprika:180 blikTomaat:300 komijn:4 ui:100 olie:15','Kook rijst.|Bak ui en paprika in olie.|Voeg tomaat, bonen en komijn toe en verwarm door.|Serveer met rijst.');
+dish('Wraps met kip en paprika','Mexicaans',30,F,'wrap:240 kip:250 paprika:200 ui:100 komijn:4 olie:15 tomaat:150','Bak kip volledig gaar in olie.|Voeg ui, paprika en komijn toe en bak mee.|Vul de wraps met het mengsel en tomaat.',true);
+dish('Bonen met rijst en tomaat','Mexicaans',25,P+' Koekenpan','rijst:160 bonen:240 blikTomaat:400 komijn:4 knoflook:6 olie:15','Kook rijst.|Bak knoflook in olie en voeg tomaat, bonen en komijn toe.|Laat 10 minuten pruttelen en serveer met rijst.');
+dish('Kikkererwtencurry met rijst','Indiaas',30,P+' Koekenpan','rijst:160 kikker:265 paprika:180 kokos:200 curry:6 ui:100 olie:15','Kook rijst.|Bak ui en paprika in olie.|Voeg curry, kikkererwten en kokosmelk toe en verwarm door.|Serveer met rijst.');
+dish('Linzen in kokossaus','Indiaas',25,P+' Koekenpan','rijst:160 linzen:240 kokos:200 curry:6 ui:100 blikTomaat:300 olie:15','Kook rijst.|Bak ui met curry in olie.|Voeg tomaat, linzen en kokosmelk toe en laat 10 minuten koken.|Serveer met rijst.');
+dish('Aardappel-kikkererwtencurry','Indiaas',35,P+' Koekenpan','aardappel:450 kikker:265 blikTomaat:400 curry:6 ui:100 olie:15','Kook aardappelen in blokjes gaar.|Bak ui en curry in olie.|Voeg tomaat en kikkererwten toe, verwarm door en meng met aardappelen.');
+dish('Kipcurry met spinazie','Indiaas',30,P+' Koekenpan','rijst:160 kip:250 spinazie:200 kokos:200 curry:6 ui:100 olie:15','Kook rijst.|Bak kip volledig gaar met ui in olie.|Voeg curry, spinazie en kokosmelk toe en verwarm door.|Serveer met rijst.',true);
+dish('Tofu met broccoli en rijst','Oost-Aziatisch',30,P+' Koekenpan','rijst:160 tofu:250 broccoli:300 soja:20 olie:15 knoflook:6','Kook rijst en broccoli.|Bak tofu met knoflook in olie.|Voeg sojasaus toe en serveer met broccoli en rijst.');
+dish('Kip met paprika en sojasaus','Oost-Aziatisch',30,P+' Koekenpan','rijst:160 kip:250 paprika:200 ui:100 soja:20 olie:15','Kook rijst.|Bak kip volledig gaar in olie.|Voeg ui en paprika toe en bak mee.|Voeg sojasaus toe en serveer met rijst.',true);
+dish('Champignonrijst met sesam','Oost-Aziatisch',25,P+' Koekenpan','rijst:160 champignon:250 spinazie:150 soja:20 sesam:10 olie:15','Kook rijst.|Bak champignons en spinazie in olie.|Meng met rijst en sojasaus en strooi sesam erop.');
+dish('Tofu met wortel en sesam','Oost-Aziatisch',30,P+' Koekenpan','rijst:160 tofu:250 wortel:250 soja:20 sesam:10 olie:15','Kook rijst.|Bak tofu en fijngesneden wortels in olie tot gaar.|Voeg sojasaus toe en serveer met rijst en sesam.');
+dish('Couscous met kikkererwten','Mediterraan',25,P,'couscous:160 kikker:265 tomaat:200 paprika:150 citroen:30 olie:15 zout:2','Bereid couscous volgens de verpakking.|Snijd groenten en verwarm paprika en kikkererwten in een pan met olie.|Meng met couscous, tomaat en citroensap.');
+dish('Zalm met aardappel en broccoli','Mediterraan',35,P+' Koekenpan','aardappel:450 zalm:250 broccoli:300 citroen:30 olie:15 zout:2','Kook aardappel en broccoli gaar.|Bak zalm in olie volledig gaar.|Serveer met citroen.');
+dish('Pasta met broccoli en kaas','Mediterraan',25,P,'pasta:180 broccoli:300 kaas:80 knoflook:6 olie:15','Kook pasta en broccoli gaar.|Verwarm knoflook in olie.|Meng alles met kaas en een beetje pastawater.');
+dish('Groenteschotel met couscous','Mediterraan',30,P+' Koekenpan','couscous:160 paprika:180 champignon:250 tomaat:200 olie:15 knoflook:6','Bereid couscous volgens de verpakking.|Bak paprika en champignons met knoflook in olie.|Voeg tomaat toe en serveer met couscous.');
+dish('Kikkererwten met couscous en citroen','Midden-Oosters',20,P,'couscous:160 kikker:265 tomaat:200 citroen:30 komijn:4 olie:15','Bereid couscous volgens de verpakking.|Verwarm kikkererwten met komijn in olie.|Meng met tomaat, citroensap en couscous.');
+dish('Rijst met linzen en gekaramelliseerde ui','Midden-Oosters',30,P+' Koekenpan','rijst:160 linzen:240 ui:200 komijn:4 olie:15','Kook rijst.|Bak gesneden ui rustig goudbruin in olie.|Voeg linzen en komijn toe en verwarm door. Meng met rijst.');
+dish('Geroosterde kikkererwten met rijst','Midden-Oosters',35,O+' Kookplaat Pan','rijst:160 kikker:265 paprika:180 komijn:4 olie:15 citroen:30','Verwarm de oven tot 200 °C.|Meng kikkererwten en paprika met olie en komijn en rooster 20 minuten op de plaat.|Kook rijst en serveer met citroen.');
+dish('Couscous met linzen en wortel','Midden-Oosters',25,P+' Koekenpan','couscous:160 linzen:240 wortel:250 ui:100 komijn:4 olie:15','Bereid couscous volgens de verpakking.|Bak ui en fijngesneden wortel in olie.|Voeg linzen en komijn toe en verwarm door. Meng met couscous.');
+dish('Aardappels met champignons','Frans',30,P+' Koekenpan','aardappel:450 champignon:250 ui:100 knoflook:6 olie:15 kaas:60','Kook aardappelen gaar.|Bak champignons, ui en knoflook in olie.|Serveer met kaas over de warme aardappelen.');
+dish('Linzen met wortel en bleekselderij','Frans',30,P,'linzen:240 wortel:250 selderij:100 ui:100 olie:15 peper:1 aardappel:300','Snijd groenten en aardappelen.|Kook aardappel, wortel en selderij gaar.|Voeg linzen toe en verwarm door. Breng op smaak met olie en peper.');
+dish('Zalm met aardappel en sperziebonen','Frans',35,P+' Koekenpan','zalm:250 aardappel:450 sperzieboon:300 citroen:30 olie:15','Kook aardappelen en sperziebonen gaar.|Bak zalm volledig gaar in olie.|Serveer met citroensap.');
+dish('Ovenschotel met tomaat en kaas','Frans',45,O+' Kookplaat Pan','aardappel:450 blikTomaat:300 kaas:80 ui:100 olie:15','Verwarm de oven tot 200 °C.|Kook aardappelschijfjes 8 minuten voor.|Verwarm ui en tomaat in olie en verdeel met aardappel en kaas op een ovenplaat.|Bak tot alles gaar is.');
+dish('Rijstbowl met gehakt en paprika','Amerikaans',30,P+' Koekenpan','rijst:160 gehakt:250 paprika:200 ui:100 blikTomaat:300 olie:15','Kook rijst.|Bak gehakt en ui volledig gaar in olie.|Voeg paprika en tomaat toe en verwarm door.|Serveer op rijst.',true);
+dish('Aardappelpartjes met kip','Amerikaans',45,O+' Kookplaat Pan','aardappel:450 kip:250 paprika:200 olie:15 knoflook:6 zout:2','Verwarm de oven tot 200 °C.|Snijd aardappelen en paprika en meng met olie en knoflook.|Rooster op de plaat met kip tot alles volledig gaar is. Breng op smaak.',true);
+dish('Bonen in tomatensaus met aardappel','Amerikaans',30,P+' Koekenpan','aardappel:450 bonen:240 blikTomaat:400 ui:100 olie:15 komijn:4','Kook aardappelen gaar.|Bak ui en komijn in olie.|Voeg tomaat en bonen toe en laat 10 minuten pruttelen.|Serveer met aardappelen.');
+dish('Rijst met gehakt en kaas','Amerikaans',30,P+' Koekenpan','rijst:160 gehakt:250 kaas:80 ui:100 blikTomaat:300 olie:15','Kook rijst.|Bak gehakt en ui volledig gaar in olie.|Voeg tomaat toe en verwarm door.|Serveer met rijst en kaas.',true);
+dish('Snelle aardappelsalade met sperziebonen','Nederlands',20,P,'aardappel:450 sperzieboon:250 ui:50 olie:15 citroen:30 zout:2','Snijd aardappelen klein en kook gaar.|Kook sperziebonen gaar.|Meng met fijngesneden ui, olie en citroen.');
+dish('Snelle pasta met tomaat','Italiaans',20,P+' Koekenpan','pasta:180 blikTomaat:400 knoflook:6 olie:15','Kook pasta.|Verwarm knoflook en tomaat in olie.|Meng met pasta.');
+dish('Snelle bonenwraps','Mexicaans',15,F,'wrap:240 bonen:240 tomaat:150 komijn:4 olie:15','Verwarm bonen en komijn in olie.|Snijd tomaat.|Vul de wraps met bonen en tomaat.');
+dish('Snelle rijst met kikkererwten','Indiaas',20,P+' Koekenpan','rijst:160 kikker:265 curry:6 kokos:200','Kook rijst volgens de verpakking.|Verwarm kikkererwten met curry en kokosmelk.|Serveer met rijst.');
+dish('Snelle tofu-roerbak','Oost-Aziatisch',20,P+' Koekenpan','rijst:160 tofu:250 spinazie:150 soja:20 olie:15','Kook rijst.|Bak tofu in olie en voeg spinazie toe.|Voeg sojasaus toe en serveer met rijst.');
+dish('Couscous met paprika en citroen','Mediterraan',15,P+' Koekenpan','couscous:160 kikker:265 paprika:180 citroen:30 olie:15','Bereid couscous volgens de verpakking.|Bak paprika en kikkererwten in olie.|Meng met couscous en citroen.');
+dish('Snelle linzencouscous','Midden-Oosters',15,P+' Koekenpan','couscous:160 linzen:240 komijn:4 ui:100 olie:15','Bereid couscous volgens de verpakking.|Bak ui in olie met komijn.|Voeg linzen toe, verwarm door en meng met couscous.');
+dish('Snelle Franse champignonlinzen','Frans',20,F,'linzen:240 champignon:250 ui:100 knoflook:6 olie:15 citroen:30','Bak ui en champignons in olie.|Voeg knoflook en linzen toe en verwarm door.|Breng op smaak met citroen.');
+dish('Bonenbowl met rijst en tomaat','Amerikaans',20,P+' Koekenpan','rijst:160 bonen:240 blikTomaat:300 ui:100 olie:15','Kook rijst.|Bak ui in olie, voeg tomaat en bonen toe en verwarm door.|Serveer met rijst.');
+
+dish('Aardappels met ei en sperziebonen','Nederlands',30,P,'aardappel:450 ei:4 sperzieboon:300 zout:2','Kook aardappelen en sperziebonen gaar.|Kook de eieren volledig gaar in een aparte pan.|Pel de eieren en serveer samen.');
+dish('Frittata met spinazie en aardappel','Italiaans',35,P+' Koekenpan','aardappel:400 ei:4 spinazie:200 ui:100 olie:15 kaas:60','Kook aardappelschijfjes voor en giet af.|Bak ui en spinazie in olie en voeg aardappel toe.|Kluts eieren met kaas, giet in de pan en laat volledig stollen.');
+dish('Rijst met roerei en broccoli','Oost-Aziatisch',25,P+' Koekenpan','rijst:160 ei:4 broccoli:300 soja:20 olie:15','Kook rijst en broccoli.|Bak de geklutste eieren in olie volledig gaar.|Voeg rijst, broccoli en sojasaus toe en verwarm door.');
+dish('Wraps met ei en paprika','Mexicaans',20,F,'wrap:240 ei:4 paprika:180 ui:100 komijn:4 olie:15','Bak gesneden ui en paprika in olie.|Voeg geklutste eieren en komijn toe en bak volledig gaar.|Vul de wraps met het mengsel.');
+dish('Aardappels met omelet en champignons','Frans',30,P+' Koekenpan','aardappel:400 ei:4 champignon:250 ui:100 olie:15','Kook aardappelen gaar.|Bak ui en champignons in olie.|Bak de geklutste eieren volledig gaar en serveer samen.');
+dish('Rijst met ei en kerriesaus','Indiaas',25,P+' Koekenpan','rijst:160 ei:4 blikTomaat:300 curry:6 ui:100 olie:15','Kook rijst en kook eieren volledig gaar.|Bak ui met curry in olie en voeg tomaat toe.|Pel de eieren en verwarm in de saus. Serveer met rijst.');
+
+</script>
+
+<script>
+// Aanvullende combinatierecepten. Alle hoeveelheden zijn voor twee volwassen porties.
+const templates=[
+ {c:'Nederlands',bases:['aardappel'],veg:['broccoli','sperzieboon','wortel'],protein:['kip','gehakt','zalm','ei'],season:[[],['peper:1']]},
+ {c:'Italiaans',bases:['pasta'],veg:['blikTomaat','champignon','spinazie','paprika'],protein:['linzen','kip','gehakt','ei'],season:[['knoflook:6'],['ui:100']]},
+ {c:'Mexicaans',bases:['rijst','wrap'],veg:['paprika','tomaat','blikTomaat'],protein:['bonen','zwart','kip','gehakt'],season:[['komijn:4'],['komijn:4','ui:100']]},
+ {c:'Indiaas',bases:['rijst','aardappel'],veg:['spinazie','paprika','wortel'],protein:['kikker','linzen','kip'],season:[['curry:6'],['curry:6','kokos:200']]},
+ {c:'Oost-Aziatisch',bases:['rijst'],veg:['broccoli','paprika','wortel','champignon'],protein:['tofu','kip','zalm','ei'],season:[['soja:20'],['soja:20','sesam:10']]},
+ {c:'Mediterraan',bases:['couscous','pasta','aardappel'],veg:['tomaat','paprika','broccoli','spinazie'],protein:['kikker','linzen','zalm'],season:[['citroen:30'],['knoflook:6']]},
+ {c:'Midden-Oosters',bases:['couscous','rijst'],veg:['wortel','paprika','tomaat'],protein:['kikker','linzen','kip'],season:[['komijn:4'],['komijn:4','citroen:30']]},
+ {c:'Frans',bases:['aardappel','pasta'],veg:['champignon','sperzieboon','wortel','selderij'],protein:['linzen','kip','zalm'],season:[['ui:100'],['knoflook:6','peper:1']]},
+ {c:'Amerikaans',bases:['aardappel','rijst'],veg:['paprika','tomaat','broccoli'],protein:['bonen','gehakt','kip'],season:[['ui:100'],['komijn:4']]}
+];
+const animal=new Set(['kip','gehakt','zalm','spek']);
+const cookedNames={aardappel:'aardappels',pasta:'pasta',rijst:'rijst',couscous:'couscous',wrap:'wraps'};
+const amounts={aardappel:450,pasta:180,rijst:160,couscous:160,wrap:240};
+const vegNames={blikTomaat:'tomaat',sperzieboon:'sperziebonen',spinazie:'spinazie'};
+const lowerName=id=>vegNames[id]||raw[id][0].toLowerCase().replace(', uitgelekt','');
+function addVariation(c,base,vegetable,protein,season,cold=false){
+ let entries=[[base,amounts[base]],[vegetable,vegetable==='blikTomaat'?300:250],[protein,protein==='ei'?4:animal.has(protein)?250:240],...season.map(x=>{let [id,n]=x.split(':');return [id,+n]})];
+ let name=cookedNames[base]+' met '+lowerName(protein)+' en '+lowerName(vegetable);
+ name=name[0].toUpperCase()+name.slice(1);
+ if(season.length)name+=' · '+season.map(x=>lowerName(x.split(':')[0])).join(' en ');
+ let steps=[];
+ if(cold){
+  steps=['Was en snijd de groenten.','Spoel de uitgelekte peulvruchten af.','Meng de groenten en peulvruchten met de vermelde smaakmakers en serveer.'];
+ }else{
+  steps.push(base==='wrap'?'Leg de wraps klaar volgens de verpakking.':base==='couscous'?'Bereid de couscous volgens de verpakking.':'Kook '+cookedNames[base]+' volgens de verpakking en giet zo nodig af.');
+  steps.push('Was en snijd de groenten. Bereid '+lowerName(protein)+' apart waar nodig. Gaar vlees, vis en eieren volledig. Houd rauw vlees apart van groenten.');
+  steps.push('Gaar de groenten in de pan met een beetje water. Voeg de bereide '+lowerName(protein)+' en smaakmakers toe.');
+  steps.push(base==='wrap'?'Vul de wraps met het warme mengsel.':'Meng met '+cookedNames[base]+' en serveer.');
+ }
+ recipes.push({id:recipes.length,name,slots:['dinner'],cuisine:c,minutes:cold?15:30,tools:cold?['Mes','Snijplank']:['Mes','Snijplank','Kookplaat','Pan'],items:entries,steps,meat:animal.has(protein),pork:false,generated:true});
+}
+for(let t of templates)for(let b of t.bases)for(let v of t.veg)for(let p of t.protein)for(let f of t.season)addVariation(t.c,b,v,p,f);
+// Koude alternatieven gebruiken uitsluitend eetklare groenten en peulvruchten uit blik.
+for(let c of ['Mexicaans','Mediterraan','Midden-Oosters'])for(let p of ['bonen','kikker','linzen'])for(let v of ['tomaat','paprika']){
+ const seasoning=c==='Mexicaans'?['komijn:2']:c==='Midden-Oosters'?['citroen:30']:['citroen:30'];
+ let items=[[p,265],[v,250],...seasoning.map(x=>{let [id,n]=x.split(':');return [id,+n]})];
+ recipes.push({id:recipes.length,name:'Koude salade van '+lowerName(p)+' en '+lowerName(v),slots:['dinner'],cuisine:c,minutes:15,tools:['Mes','Snijplank'],items,steps:['Was en snijd de groenten.','Spoel de peulvruchten uit blik af.','Meng met de smaakmaker en serveer.'],meat:false,pork:false,generated:true});
+}
+const coldByCuisine=[
+ ['Nederlands',['bonen','linzen'],['tomaat','paprika'],['ui:50','olie:15']],
+ ['Italiaans',['bonen','linzen','kikker'],['tomaat','paprika'],['knoflook:6','olie:15']],
+ ['Mexicaans',['bonen','zwart'],['tomaat','paprika'],['komijn:4','ui:50']],
+ ['Indiaas',['kikker','linzen'],['tomaat','paprika'],['curry:4','citroen:30']],
+ ['Oost-Aziatisch',['bonen','kikker'],['paprika','wortel'],['soja:20','sesam:10']],
+ ['Mediterraan',['kikker','linzen','bonen'],['tomaat','paprika'],['citroen:30','olie:15']],
+ ['Midden-Oosters',['kikker','linzen'],['tomaat','paprika'],['komijn:4','citroen:30']],
+ ['Frans',['linzen','bonen'],['tomaat','paprika'],['ui:50','citroen:30']],
+ ['Amerikaans',['bonen','zwart'],['tomaat','paprika'],['ui:50','olie:15']]
+];
+for(let [c,ps,vs,season] of coldByCuisine)for(let p of ps)for(let v of vs){
+ let items=[[p,265],[v,250],...season.map(x=>{let [id,n]=x.split(':');return [id,+n]})];
+ recipes.push({id:recipes.length,name:'Salade van '+lowerName(p)+' en '+lowerName(v),slots:['dinner'],cuisine:c,minutes:15,tools:['Mes','Snijplank'],items,steps:['Gebruik peulvruchten uit blik die direct eetbaar zijn. Giet af en spoel.','Was en snijd de groenten en eventuele smaakmakers.','Meng alle ingrediënten en serveer.'],meat:false,pork:false,generated:true});
+}
+
+</script>
+
+<script>
+const $=id=>document.getElementById(id);
+const defaults=()=>({adults:2,kids:0,budget:150,cuisines:[],veg:false,porkfree:false,minutes:60,allergies:[],dislikes:[],tools:['Mes','Snijplank','Kookplaat','Pan','Koekenpan','Oven','Ovenplaat'],pantry:{}});
+let draft=defaults(),plan=null,prep={},bought={},activePage='settings',detailIndex=-1;
+try{
+ let state=JSON.parse(localStorage.getItem('piattoPlannerV5')||localStorage.getItem('piattoPlannerV4')||'null');
+ if(state){
+  draft={...defaults(),...state.draft};
+  if(!Array.isArray(draft.cuisines))draft.cuisines=[];
+  plan=state.plan;
+  if(plan&&(!plan.settings||!Array.isArray(plan.entries)||plan.entries.length!==7||plan.entries.some(e=>!recipes[e.id]||e.slot!=='dinner')||!Array.isArray(plan.settings.cuisines)))plan=null;
+  prep=state.prep||{};bought=state.bought||{};
+ }
+}catch{draft=defaults();plan=null}
+function persist(){try{localStorage.setItem('piattoPlannerV5',JSON.stringify({draft,plan,prep,bought}))}catch{}}
+const eur=n=>new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'}).format(n);
+const fmt=n=>new Intl.NumberFormat('nl-NL',{maximumFractionDigits:1}).format(n);
+const pages=[['settings','Instellen'],['week','Weekplanning'],['shop','Boodschappen'],['book','Recepten'],['sources','Prijsbronnen']];
+$('nav').innerHTML=pages.map(([id,n])=>'<button id="nav-'+id+'" type="button">'+n+'</button>').join('');
+pages.forEach(([id])=>$('nav-'+id).addEventListener('click',()=>show(id)));
+function show(id){
+ if((id==='week'||id==='shop')&&(!plan||plan.version!==6||JSON.stringify(plan.settings)!==JSON.stringify(draft))){generate(id);return}
+ pages.forEach(([p])=>{$(p).hidden=p!==id;$('nav-'+p).classList.toggle('active',p===id)});
+ activePage=id;if(id==='week')drawWeek();if(id==='shop')drawShopping();if(id==='book')drawBook();if(id==='sources')drawSources();window.scrollTo(0,0)
+}
+$('makePlan').addEventListener('click',()=>generate('week'));
+$('newPlan').addEventListener('click',()=>generate('week'));
+$('goShop').addEventListener('click',()=>show('shop'));
+$('goSettings').addEventListener('click',()=>show('settings'));
+$('quickWeek').addEventListener('click',()=>show('week'));
+$('quickShop').addEventListener('click',()=>show('shop'));
+function set(k,v){draft[k]=v;persist()}
+function step(k,d){set(k,Math.max(0,Math.min(5,draft[k]+d)));drawNumbers()}
+function drawNumbers(){$('adultsN').textContent=draft.adults;$('kidsN').textContent=draft.kids;$('budgetN').textContent=eur(draft.budget)}
+function toggle(list,id,on){let a=draft[list];draft[list]=on?[...new Set([...a,id])]:a.filter(x=>x!==id);persist();if(list==='dislikes')$('disCount').textContent=draft.dislikes.length+' ingrediënten uitgesloten'}
+function filterChecks(container,values,key){$(container).innerHTML=values.map(v=>'<label><input type="checkbox" '+(draft[key].includes(v)?'checked':'')+' onchange="toggle(\''+key+'\',\''+v+'\',this.checked)"> '+v+'</label>').join('')}
+function drawDislikes(){let q=$('disSearch').value.toLowerCase();$('dislikes').innerHTML=Object.entries(raw).filter(([id,r])=>r[0].toLowerCase().includes(q)).sort((a,b)=>a[1][0].localeCompare(b[1][0],'nl')).map(([id,r])=>'<label><input type="checkbox" '+(draft.dislikes.includes(id)?'checked':'')+' onchange="toggle(\'dislikes\',\''+id+'\',this.checked)"> '+r[0]+'</label>').join('');$('disCount').textContent=draft.dislikes.length+' ingrediënten uitgesloten'}
+function drawPantry(){let q=$('panSearch').value.toLowerCase();$('pantry').innerHTML=Object.entries(raw).filter(([id,r])=>r[0].toLowerCase().includes(q)).sort((a,b)=>a[1][0].localeCompare(b[1][0],'nl')).map(([id,r])=>'<div class="pantryrow"><label for="pan-'+id+'">'+r[0]+'</label><span><input id="pan-'+id+'" type="number" min="0" step="'+(r[1]==='st'?1:10)+'" value="'+(draft.pantry[id]||0)+'" oninput="pantrySet(\''+id+'\',this.value)"> '+r[1]+'</span></div>').join('')}
+function pantrySet(id,v){let n=Math.max(0,Number(v)||0);draft.pantry[id]=raw[id][1]==='st'?Math.floor(n):n;persist()}
+function initSettings(){['budget','minutes'].forEach(k=>$(k).value=draft[k]);['veg','porkfree'].forEach(k=>$(k).checked=draft[k]);drawNumbers();filterChecks('cuisines',cuisines,'cuisines');filterChecks('allergens',allergens,'allergies');filterChecks('equipment',equipment,'tools');drawDislikes();drawPantry()}
+function eligible(r,p,slot){return r.slots.includes(slot)&&r.minutes<=p.minutes&&(!p.veg||!r.meat)&&(!p.porkfree||!r.pork)&&(!p.cuisines.length||p.cuisines.includes(r.cuisine))&&r.tools.every(t=>p.tools.includes(t))&&r.items.every(([id])=>!p.dislikes.includes(id)&&!raw[id][4].some(a=>p.allergies.includes(a)))}
+// raw[id][3] is the price array; allergens are at index 4 in the source rows.
+const dayNames=['Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag','Zondag'];
+const slotNames={dinner:'Avondeten'};
+
+const clone=x=>JSON.parse(JSON.stringify(x));
+function slots(p){return Array.from({length:7},(_,day)=>({day,slot:'dinner'}))}
+function quantities(r,p){let factor=(p.adults+p.kids*.65)/2;return r.items.map(([id,n])=>[id,raw[id][1]==='st'?Math.ceil(n*factor-1e-8):Math.ceil(n*factor*10)/10])}
+function packCount(id,need,p){return Math.max(0,Math.ceil((need-(+p.pantry[id]||0)-1e-8)/raw[id][2]))}
+function unitCost(id,p){return Math.round(raw[id][3][0]*100)}
+function basket(entries,p){let need={};entries.forEach(e=>quantities(recipes[e.id],p).forEach(([id,n])=>need[id]=(need[id]||0)+n));let rows=Object.entries(need).map(([id,n])=>({id,need:n,packs:packCount(id,n,p)}));let cents=rows.reduce((s,r)=>s+r.packs*unitCost(r.id,p),0);return {rows,cents}}
+function marginal(r,p,used){return quantities(r,p).reduce((s,[id,n])=>{let old=used[id]||0;return s+(packCount(id,old+n,p)-packCount(id,old,p))*unitCost(id,p)},0)}
+function addUsed(r,p,used){quantities(r,p).forEach(([id,n])=>used[id]=(used[id]||0)+n)}
+function candidates(p,slot){
+ let matches=recipes.filter(r=>eligible(r,p,slot));
+ let curated=matches.filter(r=>!r.generated),extra=matches.filter(r=>r.generated);
+ // Neem ook goedkope variaties mee, zodat de budgetberekening ze kan kiezen.
+ if(extra.length<=48)return curated.concat(extra);
+ let cheap=extra.map(r=>[r,marginal(r,p,{})]).sort((a,b)=>a[1]-b[1]).slice(0,12).map(x=>x[0]);
+ let rest=extra.filter(r=>!cheap.includes(r)),spread=Array.from({length:36},(_,i)=>rest[Math.floor(i*rest.length/36)]);
+ return curated.concat(cheap,spread);
+}
+// De planner vergelijkt hele weken. Dezelfde bonen tellen ook bij andere
+// receptnamen als herhaling van dezelfde eiwitbron.
+const proteinIds=['kip','gehakt','zalm','tofu','ei','spek','bonen','zwart','kikker','linzen','kaas'];
+const pulses=['bonen','zwart','kikker','linzen'];
+const vegIds=['broccoli','sperzieboon','wortel','tomaat','blikTomaat','paprika','spinazie','champignon','selderij','ui'];
+const starchIds=['aardappel','pasta','rijst','couscous','wrap'];
+function features(r){
+ let ids=r.items.map(x=>x[0]),protein=proteinIds.find(id=>ids.includes(id))||null;
+ return {protein,group:pulses.includes(protein)?'peulvruchten':protein,
+  vegetables:ids.filter(id=>vegIds.includes(id)),starch:starchIds.find(id=>ids.includes(id))||null,cuisine:r.cuisine};
+}
+function planDinners(pool,p){
+ let f=new Map(pool.map(r=>[r.id,features(r)])),costCache=new Map();
+ function cost(ids){
+  let key=ids.slice().sort((a,b)=>a-b).join(',');
+  if(!costCache.has(key))costCache.set(key,basket(ids.map(id=>({id})),p).cents);
+  return costCache.get(key);
+ }
+ function score(ids){
+  let total=cost(ids),over=Math.max(0,total-p.budget*100),penalty=0;
+  let dishes={},groups={},proteins={},vegetables={},starches={},regions={},previous=null;
+  function repeat(map,key,weight){if(!key)return;let n=map[key]||0;penalty+=weight*n*n;map[key]=n+1}
+  for(let id of ids){
+   let x=f.get(id);
+   repeat(dishes,id,900);repeat(groups,x.group,130);repeat(proteins,x.protein,55);
+   x.vegetables.forEach(v=>repeat(vegetables,v,16));
+   repeat(starches,x.starch,22);repeat(regions,x.cuisine,22);
+   if(!x.protein)penalty+=350;
+   if(previous){
+    if(previous.group&&previous.group===x.group)penalty+=210;
+    if(previous.starch&&previous.starch===x.starch)penalty+=45;
+    if(previous.vegetables.some(v=>x.vegetables.includes(v)))penalty+=35;
+   }
+   previous=x;
+  }
+  return (over?1000000+over*100:0)+penalty+total*.015;
+ }
+ let best=null,bestScore=Infinity,seeds=[];
+ // Meerdere starts met willekeurige volgorde bij vrijwel gelijke scores.
+ for(let trial=0;trial<24;trial++){
+  let ids=[];
+  for(let day=0;day<7;day++){
+   let choice=pool[0].id,low=Infinity;
+   for(let r of pool){
+    let value=score(ids.concat(r.id))+Math.random()*(trial?130:0);
+    if(value<low){low=value;choice=r.id}
+   }
+   ids.push(choice);
+  }
+  seeds.push([score(ids),ids]);
+ }
+ seeds.sort((a,b)=>a[0]-b[0]);
+ // Verbeter de beste weekvoorstellen door dagen en gerechten te wisselen.
+ for(let [,initial] of seeds.slice(0,6)){
+  let ids=initial.slice(),current=score(ids);
+  for(let pass=0;pass<2;pass++){
+   for(let day=0;day<7;day++){
+    let chosen=ids[day],low=current;
+    for(let r of pool){
+     let next=ids.slice();next[day]=r.id;let value=score(next);
+     if(value<low-1e-6){low=value;chosen=r.id}
+    }
+    ids[day]=chosen;current=low;
+   }
+   for(let a=0;a<7;a++)for(let b=a+1;b<7;b++){
+    let next=ids.slice();[next[a],next[b]]=[next[b],next[a]];let value=score(next);
+    if(value<current-1e-6){ids=next;current=value}
+   }
+  }
+  if(current<bestScore){bestScore=current;best=ids}
+ }
+ return best;
+}
+function generate(target='week'){
+ let p=clone(draft),err=$('error');err.textContent='';
+ if(p.adults+p.kids===0){err.className='warn';err.textContent='Kies minstens één volwassene of kind.';show('settings');return}
+ let pool=candidates(p,'dinner');
+ if(!pool.length){
+  err.className='warn';err.textContent='Met deze combinatie is geen passend recept beschikbaar. Controleer vooral de aangevinkte keukenspullen en keukenvoorkeur. Allergieën en niet-geluste ingrediënten worden nooit automatisch genegeerd.';
+  show('settings');err.scrollIntoView({block:'center'});return
+ }
+ let ids=planDinners(pool,p),entries=ids.map((id,day)=>({day,slot:'dinner',id}));
+ if(plan){try{localStorage.setItem('piattoVorigeWeek',JSON.stringify({plan,prep,bought}))}catch{}}
+ plan={version:6,settings:p,entries,created:new Date().toISOString()};prep={};bought={};err.className='';persist();show(target);
+}
+function budgetMessage(cents,p){let diff=cents-p.budget*100;return diff>0?'<div class="warn">De gevonden planning ligt '+eur(diff/100)+' boven je budget. Probeer meer voorraad in te vullen of pas je voorkeuren aan.</div>':'<div class="ok">Binnen het ingestelde budget · '+eur(-diff/100)+' over volgens de voorbeeldprijzen.</div>'}
+function drawWeek(){
+ if(!plan)return;let p=plan.settings,b=basket(plan.entries,p);
+ let diversity=new Set(plan.entries.map(e=>features(recipes[e.id]).protein).filter(Boolean)).size;
+ $('weekSummary').innerHTML='<div class="card"><div class="eyebrow">GESCHATTE WINKELKOSTEN</div><div class="metric">'+eur(b.cents/100)+'</div><div class="row"><span class="chip">Prijsreferentie AH</span><span class="chip">'+diversity+' verschillende eiwitbronnen</span><span class="chip">'+p.adults+' volwassenen · '+p.kids+' kinderen</span><span class="chip">Budget '+eur(p.budget)+'</span></div>'+budgetMessage(b.cents,p)+'</div>';
+ $('days').innerHTML=dayNames.map((day,d)=>'<article class="card"><h3>'+day+'</h3>'+plan.entries.map((e,i)=>e.day===d?mealButton(e,i):'').join('')+'</article>').join('');
+}
+function mealButton(e,i){let r=recipes[e.id];return '<button class="meal" onclick="openMeal('+i+')"><span class="plate" aria-hidden="true">'+foodArt(r)+'</span><span><small>'+slotNames[e.slot]+'</small><b>'+r.name+'</b><small>'+r.minutes+' min · '+eur(recipeCents(r,plan.settings)/100)+' gebruikt · Bekijk recept</small></span></button>'}
+function emoji(r){let n=r.name.toLowerCase();return n.includes('pasta')?'🍝':n.includes('rijst')?'🍚':n.includes('brood')?'🥪':n.includes('wrap')?'🌯':n.includes('soep')?'🥣':n.includes('aardappel')?'🥔':n.includes('havermout')?'🥣':n.includes('yoghurt')?'🍎':n.includes('salade')?'🥗':'🍲'}
+function foodArt(r){
+ let ids=r.items.map(x=>x[0]),base=ids.includes('pasta')?'#c86b3e':ids.includes('rijst')?'#d9aa50':ids.includes('brood')||ids.includes('wrap')?'#c59b62':ids.includes('aardappel')?'#d6b458':ids.includes('yoghurt')||ids.includes('havermout')?'#ddc69a':'#93a464';
+ let dots=Array.from({length:28},(_,j)=>{let a=j*2.39996,rad=Math.sqrt(j/28)*28,x=40+Math.cos(a)*rad,y=40+Math.sin(a)*rad;return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+(3+j%3)+'" ry="'+(2+j%2)+'" transform="rotate('+j*29+' '+x+' '+y+')" fill="'+(j%7===0?'#668347':j%5===0?'#b84d35':base)+'"/>'}).join('');
+ return '<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39" fill="#fff8e9"/><circle cx="40" cy="40" r="32" fill="#ebd5af" stroke="#d4b88e"/>'+dots+'</svg>'
+}
+function openMeal(i){detailIndex=i;renderDetail();if(!$('detail').open)$('detail').showModal()}
+function renderDetail(){
+ let e=plan.entries[detailIndex],r=recipes[e.id],p=plan.settings;
+ $('detailBody').innerHTML='<div class="eyebrow">'+dayNames[e.day]+' · '+slotNames[e.slot]+'</div><h2>'+r.name+'</h2><p>'+r.cuisine+' · '+r.minutes+' min · '+p.adults+' volwassenen en '+p.kids+' kinderen</p><p><small>Benodigd keukenmateriaal · '+r.tools.join(', ')+'</small></p><p>Geschatte waarde gebruikt · '+eur(recipeCents(r,p)/100)+'</p><h3>Ingrediënten</h3>'+quantities(r,p).map(([id,n])=>'<label class="line checkline"><input type="checkbox" '+(prep[detailIndex+'-'+id]?'checked':'')+' onchange="checkPrep('+detailIndex+',\''+id+'\',this.checked)"> '+raw[id][0]+' · '+fmt(n)+' '+raw[id][1]+' · '+eur(n/raw[id][2]*raw[id][3][0])+'</label>').join('')+'<h3>Bereiding</h3><ol>'+r.steps.map(t=>'<li>'+t+'</li>').join('')+'</ol><h3>Wissel dit gerecht</h3><label>Alternatief <select id="alternative">'+candidates(p,e.slot).filter(a=>a.id!==r.id).map(a=>'<option value="'+a.id+'">'+a.name+'</option>').join('')+'</select></label><button '+(candidates(p,e.slot).length<2?'disabled':'')+' onclick="swapMeal()">Vervang maaltijd</button><p id="swapStatus" role="status"></p>';
+}
+function checkPrep(i,id,v){prep[i+'-'+id]=v;persist()}
+function swapMeal(){
+ let id=+$('alternative').value,i=detailIndex,p=plan.settings,e=plan.entries[i];if(!candidates(p,e.slot).some(r=>r.id===id)||id===e.id)return;
+ let next=plan.entries.map((x,j)=>j===i?{...x,id}:x),oldCost=basket(plan.entries,p).cents,newCost=basket(next,p).cents;
+ if(newCost>p.budget*100&&newCost>oldCost&&!confirm('Deze wissel brengt het totaal op '+eur(newCost/100)+'. Toch wisselen?'))return;
+ plan.entries=next;Object.keys(prep).filter(k=>k.startsWith(i+'-')).forEach(k=>delete prep[k]);bought={};persist();renderDetail();drawWeek();$('swapStatus').textContent='Gewisseld. Nieuw totaal '+eur(newCost/100)+'.';
+}
+function drawShopping(){
+ if(!plan)return;let p=plan.settings,b=basket(plan.entries,p);
+ $('shopSummary').innerHTML='<div class="card"><div class="metric">'+eur(b.cents/100)+'</div><p>Geschatte kosten · '+b.rows.reduce((s,r)=>s+r.packs,0)+' verpakkingen</p>'+budgetMessage(b.cents,p)+'</div>';
+ let buy=b.rows.filter(r=>r.packs>0).sort((a,b)=>raw[a.id][0].localeCompare(raw[b.id][0],'nl')),have=b.rows.filter(r=>r.packs===0);
+ $('shopping').innerHTML='<div class="card"><h3>In de winkel</h3>'+(buy.map(r=>'<label class="line checkline"><input type="checkbox" '+(bought[r.id]?'checked':'')+' onchange="checkBuy(\''+r.id+'\',this.checked)"> <b>'+raw[r.id][0]+'</b> · '+r.packs+' × '+fmt(raw[r.id][2])+' '+raw[r.id][1]+' · '+eur(r.packs*unitCost(r.id,p)/100)+'<br><small>Recepten vragen '+fmt(r.need)+' '+raw[r.id][1]+' · voorraad '+fmt(p.pantry[r.id]||0)+' '+raw[r.id][1]+'</small></label>').join('')||'<p>Alles is volgens je voorraad aanwezig.</p>')+'</div><div class="card"><h3>Uit eigen voorraad</h3>'+have.map(r=>'<div class="line">'+raw[r.id][0]+' · '+fmt(r.need)+' '+raw[r.id][1]+'</div>').join('')+'</div>';
+}
+function checkBuy(id,v){bought[id]=v;persist()}
+function clearShopping(){bought={};persist();drawShopping()}
+function drawBook(){let q=$('bookSearch').value.toLowerCase();$('bookList').innerHTML=recipes.filter(r=>r.name.toLowerCase().includes(q)).map(r=>'<article class="card"><div class="plate">'+foodArt(r)+'</div><h3>'+r.name+'</h3><p>'+r.minutes+' min · '+r.cuisine+'</p><details><summary>Ingrediënten en recept</summary><p>Voor 2 volwassen porties</p><ul>'+r.items.map(([id,n])=>'<li>'+raw[id][0]+' · '+n+' '+raw[id][1]+'</li>').join('')+'</ul><ol>'+r.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><small>Bekende allergenen: '+([...new Set(r.items.flatMap(([id])=>raw[id][4]))].join(', ')||'Geen in de database vermeld')+'. Controleer productetiketten.</small></details></article>').join('')}
+function recipeCents(r,p){return quantities(r,p).reduce((s,[id,n])=>s+n/raw[id][2]*unitCost(id,p),0)}
+function drawSources(){
+ $('sourceList').innerHTML=Object.entries(raw).sort((a,b)=>a[1][0].localeCompare(b[1][0],'nl')).map(([id,r])=>'<details class="card"><summary><b>'+r[0]+'</b> · '+eur(r[3][0])+' per rekenverpakking van '+r[2]+' '+r[1]+'</summary><p>Bronprijzen per '+(r[1]==='ml'?'liter':r[1]==='st'?'stuk':'kg')+'</p><ul>'+priceRefs[id].map(([rate,url])=>'<li><a href="'+url+'" target="_blank" rel="noopener">'+eur(rate)+' · productpagina</a></li>').join('')+'</ul></details>').join('')
+}
+initSettings();show(plan?'week':'settings');
+
+// Het omslag is een gewone introductiepagina.
+$('openPlanner').addEventListener('click',()=>{
+ document.body.classList.remove('cover-open');
+ window.scrollTo(0,0);
+ $('backCover').focus();
+});
+$('backCover').addEventListener('click',()=>{
+ document.body.classList.add('cover-open');
+ window.scrollTo(0,0);
+ $('openPlanner').focus();
+});
+
+</script>
+</html>
